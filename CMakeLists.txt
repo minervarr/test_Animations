@@ -33,3 +33,8 @@ add_test(NAME animations_static
 add_test(NAME animations_import_scene
          COMMAND ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/tests/import_scene.py "${ANI_SRC_DIR}")
 set_tests_properties(animations_import_scene PROPERTIES SKIP_RETURN_CODE 77)
+
+# Behavior of render.sh with a fake `uv` (needs bash/xargs only): argument checks and the manim command line.
+add_test(NAME animations_render_script
+         COMMAND ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/tests/render_sh.py
+                 "${ANI_SRC_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/render_fake")
