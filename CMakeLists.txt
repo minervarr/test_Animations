@@ -1,26 +1,26 @@
-# test_Animations: checks of the Manim scenes workspace (educationEnglish).
-# The scenes live in a SIBLING repository (src_Animations); the documentation in doc_Animations.
+# test-english-animations: checks of the Manim scenes workspace (educationEnglish).
+# The scenes live in a SIBLING repository (src-english-animations); the documentation in doc-english-animations.
 # The original repository had NO tests ("No tests; nothing to build besides the videos"). The tests here are
 # static smoke tests (syntax of the scene, shell syntax of render.sh, project metadata) that need no manim
 # and no rendering, plus ONE optional test that imports the scene when manim is installed (skipped otherwise).
 #
-#   cmake -S test_Animations -B build && ctest --test-dir build --output-on-failure
+#   cmake -S test-english-animations -B build && ctest --test-dir build --output-on-failure
 cmake_minimum_required(VERSION 3.22)
 project(animations_tests VERSION 1.0.0 LANGUAGES NONE)
 
-set(ANI_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src_Animations" CACHE PATH
-    "Path of the Animations scenes repository (src_Animations)")
-set(ANI_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc_Animations" CACHE PATH
-    "Path of the Animations documentation repository (doc_Animations)")
+set(ANI_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src-english-animations" CACHE PATH
+    "Path of the Animations scenes repository (src-english-animations)")
+set(ANI_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc-english-animations" CACHE PATH
+    "Path of the Animations documentation repository (doc-english-animations)")
 get_filename_component(ANI_SRC_DIR "${ANI_SRC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 get_filename_component(ANI_DOC_DIR "${ANI_DOC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 if(NOT EXISTS "${ANI_SRC_DIR}/educationEnglish/scenes/fibonacci.py")
   message(FATAL_ERROR
-    "test_Animations: the scenes (src_Animations) were not found at '${ANI_SRC_DIR}'.\n"
-    "Clone/place src_Animations next to test_Animations, or pass -DANI_SRC_DIR=/path/to/src_Animations.")
+    "test-english-animations: the scenes (src-english-animations) were not found at '${ANI_SRC_DIR}'.\n"
+    "Clone/place src-english-animations next to test-english-animations, or pass -DANI_SRC_DIR=/path/to/src-english-animations.")
 endif()
 if(NOT EXISTS "${ANI_DOC_DIR}/docs/manual")
-  message(STATUS "test_Animations: doc_Animations not found at '${ANI_DOC_DIR}' (no test needs it).")
+  message(STATUS "test-english-animations: doc-english-animations not found at '${ANI_DOC_DIR}' (no test needs it).")
 endif()
 
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
