@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 src, scratch = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-render = src / "educationEnglish" / "render.sh"
+render = pathlib.Path(__file__).resolve().parent.parent / "render" / "render.sh"
 if scratch.exists():
     shutil.rmtree(scratch)
 scratch.mkdir(parents=True)

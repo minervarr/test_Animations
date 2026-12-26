@@ -7,3 +7,9 @@ __pycache__/
 compile_commands.json
 .cache/
 .clangd
+
+# render output and Python environments
+media/
+renders/
+.venv/
+.pytest_cache/
